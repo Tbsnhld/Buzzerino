@@ -112,10 +112,10 @@ static int select_time(int minutes, int seconds) {
         continue;
       } else if (button_up_pressed() || joystick_up()) {
         if (++minutes > 99)
-          minutes = 99;
+          minutes = 0;
       } else if (button_down_pressed() || joystick_down()) {
         if (--minutes < 0)
-          minutes = 0;
+          minutes = 99;
       }
       break;
     case 2:
@@ -126,10 +126,10 @@ static int select_time(int minutes, int seconds) {
         return minutes * 60 + seconds;
       } else if (button_up_pressed() || joystick_up()) {
         if (++seconds > 59)
-          seconds = 59;
+          seconds = 0;
       } else if (button_down_pressed() || joystick_down()) {
         if (--seconds < 0)
-          seconds = 0;
+          seconds = 59;
       }
       break;
     }
