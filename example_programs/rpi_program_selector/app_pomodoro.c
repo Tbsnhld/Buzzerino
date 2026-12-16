@@ -154,7 +154,7 @@ static int select_break_time(void) {
   return select_time(minutes, seconds);
 }
 
-static void countdown(int total_seconds, const char *label, bool is_study) {
+static bool countdown(int total_seconds, const char *label, bool is_study) {
   lcd_clear();
   gpio_put(RGB_R_PIN, is_study ? 0 : 1);
   gpio_put(RGB_G_PIN, is_study ? 1 : 0);
@@ -166,6 +166,9 @@ static void countdown(int total_seconds, const char *label, bool is_study) {
     lcd_puts(label);
     lcd_gotoxy(1, 0);
     lcd_puts(time);
+    if (button_left_pressed()) {
+      return false;
+    }
     if (button_right_pressed() || !gpio_get(JS_BUTTON)) {
       break;
     }
@@ -178,14 +181,15 @@ static void countdown(int total_seconds, const char *label, bool is_study) {
     gpio_put(BUZZER, 0);
     sleep_ms(100);
   }
+  return true;
 }
 
-static void study_break(int *break_time) {
-  countdown(*break_time, "BREAK! PHONELESS", false);
+static bool study_break(int *break_time) {
+  return countdown(*break_time, "BREAK! PHONELESS", false);
 }
 
-static void study(int *study_time) {
-  countdown(*study_time, "STUDYING... ", true);
+static bool study(int *study_time) {
+  return countdown(*study_time, "STUDYING... ", true);
 }
 
 static void pomodoro_input_init(void) {
@@ -203,11 +207,9 @@ static void run(void) {
   char total_time[17];
 
   while (1) {
-    study(&study_time);
-    if (button_left_pressed())
+    if (!study(&study_time))
       break;
-    study_break(&break_time);
-    if (button_left_pressed())
+    if (!study_break(&break_time))
       break;
 
     cycle++;
