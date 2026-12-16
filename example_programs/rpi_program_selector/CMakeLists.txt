@@ -15,6 +15,7 @@ add_executable(rpi_program_selector
     weather_station.c
     rgb_led.c
     status_led.c
+    app_pomodoro.c
 )
 
 pico_set_program_name(rpi_program_selector "rpi_program_selector")
