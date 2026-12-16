@@ -107,6 +107,10 @@ static int select_time(int minutes, int seconds) {
   while (1) {
     switch (var) {
     case 1:
+      if (button_left_pressed()) {
+        var = 3;
+        continue;
+      }
       if (button_right_pressed()) {
         var = 2;
         continue;
@@ -132,6 +136,8 @@ static int select_time(int minutes, int seconds) {
           seconds = 59;
       }
       break;
+    case 3:
+      return -1; // left on minutes field: abort back to menu
     }
     update_display(minutes, seconds);
     sleep_ms(120);
@@ -201,7 +207,11 @@ static void pomodoro_input_init(void) {
 
 static void run(void) {
   int study_time = select_study_time();
+  if (study_time < 0)
+    return;
   int break_time = select_break_time();
+  if (break_time < 0)
+    return;
   int cycle = 1;
   char count[17];
   char total_time[17];
