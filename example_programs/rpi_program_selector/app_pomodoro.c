@@ -155,6 +155,7 @@ static int select_break_time(void) {
 }
 
 static void countdown(int total_seconds, const char *label, bool is_study) {
+  lcd_clear();
   gpio_put(RGB_R_PIN, is_study ? 0 : 1);
   gpio_put(RGB_G_PIN, is_study ? 1 : 0);
 
