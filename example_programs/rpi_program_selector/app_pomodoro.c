@@ -225,6 +225,7 @@ static void run(void) {
   while (1) {
     if (button_left_pressed())
       break;
+  }
 }
 
 void app_pomodoro_start(void) {
