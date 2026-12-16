@@ -222,6 +222,9 @@ static void run(void) {
   lcd_puts(count);
   lcd_gotoxy(1, 0);
   lcd_puts(total_time);
+  while (1) {
+    if (button_left_pressed())
+      break;
 }
 
 void app_pomodoro_start(void) {
