@@ -49,7 +49,7 @@ char *seconds_to_minuteseconds(int time_in_seconds, char *out,
   int minutes = time_in_seconds / 60;
   int seconds = time_in_seconds % 60;
 
-  snprintf(out, out_size, "%d:%02d", minutes, seconds);
+  snprintf(out, out_size, "%02d:%02d", minutes, seconds);
   return out;
 }
 
